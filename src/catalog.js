@@ -3,6 +3,7 @@ export const normalizeSearch = value => String(value ?? '')
   .replace(/\p{M}/gu, '')
   .toLowerCase()
   .replace(/ı/g, 'i')
+  .replace(/['’‘]/g, '')
 
 export function filterPerfumes(perfumes, {
   genders = [],
@@ -24,7 +25,7 @@ export function filterPerfumes(perfumes, {
     const noteKeys = perfume.noteKeys ?? perfume.notes
     const matchesNotes = !selectedNotes.size || noteKeys.some(note => selectedNotes.has(note))
     const matchesQuery = !needle || normalizeSearch([
-      perfume.name, perfume.family, ...perfume.notes
+      perfume.brand, perfume.name, ...(perfume.aliases ?? []), perfume.family, ...perfume.notes
     ].join(' ')).includes(needle)
     const matchesFavorites = !onlyFavorites || favoriteIds.has(perfume.id)
     return matchesGender && matchesNotes && matchesQuery && matchesFavorites

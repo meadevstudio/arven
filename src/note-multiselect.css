@@ -32,8 +32,7 @@
   min-height: 44px;
   padding: 9px 12px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font-size: 13px;
   text-align: start;
@@ -42,6 +41,7 @@
 .note-multiselect-trigger:hover,
 .note-multiselect-trigger.is-open {
   border-color: var(--accent);
+  background: var(--soft);
 }
 
 .note-multiselect-value {
@@ -68,9 +68,8 @@
   width: min(100%, 420px);
   padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  box-shadow: 0 12px 32px #1b29271c;
+  background: var(--surface);
+  box-shadow: 0 12px 32px #17110926;
 }
 
 .note-multiselect-search {
@@ -82,7 +81,7 @@
   padding-inline: 10px;
   margin-bottom: 6px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  background: var(--paper);
   color: var(--muted);
 }
 
@@ -116,7 +115,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #b3beb3 transparent;
+  scrollbar-color: var(--accent) transparent;
 }
 
 .note-multiselect-option {
@@ -126,7 +125,6 @@
   min-width: 0;
   min-height: 44px;
   padding: 9px 10px;
-  border-radius: 5px;
   color: var(--ink);
   font-size: 13px;
   line-height: 1.5;
@@ -135,7 +133,7 @@
 
 .note-multiselect-option:hover,
 .note-multiselect-option.is-selected {
-  background: var(--sage);
+  background: var(--soft);
 }
 
 .note-multiselect-option input {
@@ -143,7 +141,7 @@
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--accent-dark);
 }
 
 .note-multiselect-option > span {

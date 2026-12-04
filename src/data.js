@@ -1,94 +1,87 @@
-const image = (name, gender, index) => {
-  const palettes = {
-    Erkek: ['#182b35', '#385f65', '#d2a869'],
-    Kadın: ['#3c2635', '#9a5872', '#f0bd9b'],
-    Unisex: ['#26202e', '#65507d', '#d9b77a']
+// Keep the original catalogue keys for saved favorites. Offers list the brand,
+// USD price and, where spelling changed, the current display name.
+const offers = {
+  'Armani Stronger With You Intense': ['Giorgio Armani', 17],
+  'Burberry Hero': ['Burberry', 17],
+  'Byredo Vanille Antique': ['Byredo', 18],
+  'Bad Boy Gold Fantasy': ['Carolina Herrera', 17],
+  'Chanel Allure Homme Sport': ['Chanel', 16],
+  'Creed Aventus': ['Creed', 21],
+  'Creed Aventus Absolu': ['Creed', 25, 'Creed Absolu Aventus'],
+  'D&G The One For Men': ['Dolce & Gabbana', 17],
+  'Dior Sauvage': ['Dior', 17],
+  'Gucci Guilty Elixir': ['Gucci', 18],
+  'Hugo Boss Absolu': ['Hugo Boss', 19, 'Boss Bottled Absolu'],
+  'Hugo Boss Bottled Elixir': ['Hugo Boss', 17],
+  'Lacoste Red': ['Lacoste', 16],
+  'Le Male Elixir': ['Jean Paul Gaultier', 17],
+  'Megamare': ['Orto Parisi', 50],
+  'Ombre Leather': ['Tom Ford', 23, 'Ombré Leather'],
+  'One Million Elixir': ['Paco Rabanne', 17, '1 Million Elixir'],
+  'Invictus Aqua': ['Paco Rabanne', 17],
+  'Reflection Man': ['Amouage', 17],
+  'Versace Dylan Blue': ['Versace', 17],
+  'Versace Oud Noir': ['Versace', 17],
+  'Amarys Femme': ['Maison Francis Kurkdjian', 17, 'Amyris Femme'],
+  'Burberry Goodness': ['Burberry', 17, 'Burberry Goddess'],
+  'Burberry Her': ['Burberry', 17],
+  'Chanel Chance': ['Chanel', 17],
+  'Chloe Nomade': ['Chloé', 17, 'Chloé Nomade'],
+  'Coco Mademoiselle': ['Chanel', 17],
+  'Creed For Her': ['Creed', 19],
+  "Dior J'adore": ['Dior', 17],
+  'Gucci Flora Magnolia': ['Gucci', 18, 'Gucci Flora Gorgeous Magnolia'],
+  'Guidance 46': ['Amouage', 28],
+  'Hypnotic Poison': ['Dior', 17],
+  'L’Interdit Rouge': ['Givenchy', 17],
+  'Narciso For Her': ['Narciso Rodriguez', 17],
+  'Shiseido Zen': ['Shiseido', 17],
+  'Valaya': ['Parfums de Marly', 30],
+  'Vendetta Donna': ['Valentino', 18],
+  'Voce Viva Intense': ['Valentino', 17, 'Voce Viva Intensa'],
+  'YSL Libre': ['Yves Saint Laurent', 17],
+  'Baccarat Rouge 540': ['Maison Francis Kurkdjian', 26],
+  'Black Afgano': ['Nasomatto', 20],
+  'Blue Talisman': ['Ex Nihilo', 18],
+  'Carios': [null, 21],
+  'Devils Intrigue': ['HFC Paris', 20, 'Devil’s Intrigue'],
+  'Dior Gris': ['Dior', 22, 'Gris Dior'],
+  'Oud Ispahan': ['Dior', 19],
+  'Narcotic': ['Ex Nihilo', 17, 'Fleur Narcotique'],
+  'Hibiscus Mahajad': ['Maison Crivelli', 21],
+  'Imagination': ['Louis Vuitton', 33],
+  'Musk Therapy': ['Initio', 25],
+  'Oud For Greatness': ['Initio', 21],
+  'Wild Rush': ['Initio', 23],
+  'Khamrah': ['Lattafa', 17],
+  'Layton': ['Parfums de Marly', 25],
+  'Ganymede': ['Marc-Antoine Barrois', 23],
+  'Marfa Memo': ['Memo Paris', 17, 'Marfa'],
+  'Molecule 02': ['Escentric Molecules', 40],
+  'Arabian Tonka': ['Montale', 18],
+  'Oud Maracuja': ['Maison Crivelli', 32, 'Oud Maracujá'],
+  'Oud Save The King': ['Atkinsons', 18],
+  'Part Of Lady': ['Frédéric Malle', 25, 'Portrait of a Lady'],
+  'Kirke': ['Tiziana Terenzi', 21, 'Kirkè'],
+  'Bitter Peach': ['Tom Ford', 18],
+  'Black Orchid': ['Tom Ford', 17],
+  'Vanilla Sex': ['Tom Ford', 17],
+  'Torino 21': ['Xerjoff', 17],
+  'Vanilla Powder': ['Matière Première', 17],
+  'Erba Pura': ['Xerjoff', 20],
+  'Naxos': ['Xerjoff', 17],
+  'Ombre Nomade': ['Louis Vuitton', 17]
+}
+
+const make = (gender, [key, family, notes, description, rating, longevity, sillage]) => {
+  const [brand, priceUsd, name = key] = offers[key]
+  const id = `${gender}-${key.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}`
+
+  return {
+    id, name, brand, gender, family, notes, description, rating, longevity, sillage,
+    priceUsd, volumeMl: 60, aliases: name === key ? [] : [key]
   }
-  const [dark, mid, glow] = palettes[gender]
-  const safe = name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${dark}"/><stop offset="0.52" stop-color="${mid}"/><stop offset="1" stop-color="${glow}"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".4"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#07080b" stop-opacity=".32"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="70"/></filter></defs><rect width="800" height="1000" fill="url(#bg)"/><circle cx="640" cy="180" r="180" fill="${glow}" opacity=".28" filter="url(#blur)"/><circle cx="140" cy="800" r="220" fill="#fff" opacity=".08" filter="url(#blur)"/><path d="M0 810 Q220 690 420 830 T800 760 V1000 H0Z" fill="#0b1316" opacity=".18"/><g transform="translate(194 150)"><rect x="132" y="0" width="148" height="110" rx="20" fill="#1c2328" opacity=".88"/><rect x="162" y="-32" width="88" height="55" rx="13" fill="#d6b377"/><rect x="84" y="82" width="244" height="530" rx="44" fill="url(#glass)" stroke="#fff" stroke-opacity=".32" stroke-width="5"/><path d="M104 180 Q206 218 308 180 V563 Q206 610 104 563Z" fill="#061019" opacity=".24"/><rect x="108" y="332" width="196" height="136" rx="9" fill="#f0d7a8" opacity=".94"/><text x="206" y="376" text-anchor="middle" fill="#172025" font-family="Georgia,serif" font-size="24" letter-spacing="3">ARVEN</text><text x="206" y="412" text-anchor="middle" fill="#172025" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">${safe.slice(0, 22)}</text><path d="M116 500 H296" stroke="#fff" stroke-opacity=".34"/></g><text x="52" y="915" fill="#fff" opacity=".84" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">ARVEN / ${gender.toUpperCase()}</text><text x="52" y="948" fill="#fff" opacity=".62" font-family="Georgia,serif" font-size="25">${safe.slice(0, 28)}</text></svg>`
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
 }
-
-// USD prices supplied by the catalogue owner. Keep names aligned with the products below.
-const pricesUsd = {
-  'Armani Stronger With You Intense': 17,
-  'Burberry Hero': 17,
-  'Byredo Vanille Antique': 18,
-  'Bad Boy Gold Fantasy': 17,
-  'Chanel Allure Homme Sport': 16,
-  'Creed Aventus': 21,
-  'Creed Aventus Absolu': 25,
-  'D&G The One For Men': 16,
-  'Dior Sauvage': 17,
-  'Gucci Guilty Elixir': 18,
-  'Hugo Boss Absolu': 19,
-  'Hugo Boss Bottled Elixir': 17,
-  'Lacoste Red': 16,
-  'Le Male Elixir': 17,
-  'Megamare': 50,
-  'Ombre Leather': 23,
-  'One Million Elixir': 17,
-  'Invictus Aqua': 17,
-  'Reflection Man': 17,
-  'Versace Dylan Blue': 16,
-  'Versace Oud Noir': 16,
-  'Amarys Femme': 17,
-  'Burberry Goodness': 17,
-  'Burberry Her': 17,
-  'Chanel Chance': 17,
-  'Chloe Nomade': 17,
-  'Coco Mademoiselle': 17,
-  'Creed For Her': 19,
-  "Dior J'adore": 17,
-  'Gucci Flora Magnolia': 18,
-  'Guidance 46': 28,
-  'Hypnotic Poison': 17,
-  'Narciso For Her': 17,
-  'Shiseido Zen': 17,
-  'Valaya': 30,
-  'Voce Viva Intense': 17,
-  'YSL Libre': 17,
-  'Nomade': 17,
-  'Baccarat Rouge 540': 26,
-  'Black Afgano': 20,
-  'Blue Talisman': 18,
-  'Carios': 21,
-  'Devils Intrigue': 20,
-  'Dior Gris': 22,
-  'Oud Ispahan': 19,
-  'Narcotic': 17,
-  'Hibiscus Mahajad': 21,
-  'Imagination': 33,
-  'Musk Therapy': 25,
-  'Oud For Greatness': 21,
-  'Wild Rush': 23,
-  'Khamrah': 17,
-  'Layton': 25,
-  'Ganymede': 23,
-  'Marfa Memo': 17,
-  'Molecule 02': 40,
-  'Arabian Tonka': 18,
-  'Oud Maracuja': 32,
-  'Oud Save The King': 18,
-  'Part Of Lady': 25,
-  'Kirke': 21,
-  'Bitter Peach': 18,
-  'Black Orchid': 16,
-  'Vanilla Sex': 16,
-  'Torino 21': 17,
-  'Vanilla Powder': 16,
-  'Erba Pura': 20,
-  'Naxos': 17,
-  'Ombre Nomade': 17,
-  'Huram Blanc': 24
-}
-
-const make = (name, gender, family, notes, description, rating, longevity, sillage, index) => ({
-  id: `${gender}-${name.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}`,
-  name, gender, family, notes, description, rating, longevity, sillage,
-  priceUsd: pricesUsd[name], image: image(name, gender, index)
-})
 
 const men = [
   ['Armani Stronger With You Intense','Amber Woody',['kestane','vanilya','amber','tarçın','tonka','lavanta','biber'],'Kestanenin sıcak gourmand dokusu, vanilya ve amberle sarılır. Soğuk havada yakın ve davetkâr bir iz bırakır.',4.7,'8–10 saat','Güçlü'],
@@ -112,7 +105,7 @@ const men = [
   ['Reflection Man','Woody Floral',['neroli','yasemin','sandal','biberiye','iris','sedir','paçuli','vetiver'],'Neroli ve yasemin, kremsi sandal ağacına yaslanır. Temiz gömlek hissi veren rafine beyaz çiçekli odunsu.',4.6,'6–8 saat','Orta'],
   ['Versace Dylan Blue','Aromatic Fougere',['greyfurt','ambroxan','tütsü','bergamot','menekşe yaprağı','paçuli','misk','tonka'],'Greyfurt, ambroxan ve tütsüyle duş sonrası ferahlığını koyu ve maskülen bir tabanla birleştirir.',4.5,'6–8 saat','Orta'],
   ['Versace Oud Noir','Woody Oriental',['oud','deri','baharat','turunç','neroli','kakule','safran','paçuli'],'Oud ve derinin koyu gövdesi, baharatlarla açılır. Reçinemsi, sofistike ve akşamlık.',4.4,'8–10 saat','Güçlü']
-].map((x,i)=>make(x[0],'Erkek',x[1],x[2],x[3],x[4],x[5],x[6],i))
+].map(entry => make('Erkek', entry))
 
 const women = [
   ['Amarys Femme','Floral Amber',['narenciye','çiçek','vanilya'],'Narenciyenin aydınlık açılışı, pudramsı çiçekler ve vanilyayla zarif bir tene dönüşür.',4.2,'5–7 saat','Orta'],
@@ -126,13 +119,14 @@ const women = [
   ['Gucci Flora Magnolia','Floral Musk',['magnolya','yeşil notalar','misk','yasemin','paçuli','hindistan cevizi'],'Taze yeşil notalar magnolyanın kremsi çiçekliliğini açar, miskle temizlenir.',4.3,'5–7 saat','Orta'],
   ['Guidance 46','Floral Amber',['armut','gül','ambergris','safran','yasemin','sandal','vanilya','tütsü'],'Sulu armut ve gül, ambergris ile yoğun ve dokulu bir çiçeksi amber yaratır.',4.6,'10+ saat','Çok güçlü'],
   ['Hypnotic Poison','Amber Vanilla',['badem','vanilya','yasemin','sandal','misk','erik','hindistan cevizi'],'Bademin kremamsı dokusu vanilya ve yaseminle birleşerek ikonik, sıcak bir gourmand olur.',4.7,'8–10 saat','Güçlü'],
+  ['L’Interdit Rouge','Floral Amber',['kan portakalı','zencefil','tuberose','yasemin','sandal','paçuli'],'Kan portakalı ve zencefil, sümbülteber ile yaseminin beyaz çiçeklerine sıcak ve baharatlı bir açılış verir.',null,null,'Güçlü'],
   ['Narciso For Her','Musk Floral',['misk','şeftali','gül','amber','paçuli','sandal'],'Temiz misk, şeftali ve gülün pudramsı ten hissini taşır; sakin ve bağımlılık yapan.',4.6,'6–8 saat','Orta'],
   ['Shiseido Zen','Fruity Chypre',['greyfurt','ananas','paçuli','bergamot','frezya','gül','misk','amber'],'Greyfurt ve ananasın meyveli ışıltısı paçulinin zarif derinliğiyle dengelenir.',4.2,'5–7 saat','Orta'],
   ['Valaya','Musk Floral',['şeftali','çiçek','misk','bergamot','mandalina','portakal çiçeği','ambroxan','vetiver'],'Havadar şeftali ve temiz çiçekler, tenle bütünleşen transparan bir miskle sona erer.',4.5,'6–8 saat','Orta'],
+  ['Vendetta Donna','Chypre Floral',['şeftali','erik','frezya','gül','sandal','paçuli'],'Şeftali ve erik, frezya ile gülün çiçekli kalbine açılır. Sıcak sandal ağacı ve paçuli kompozisyonu dengeler.',null,null,'Güçlü'],
   ['Voce Viva Intense','Floral Amber',['mandalina','yasemin','vanilya','bergamot','portakal çiçeği','meşe yosunu'],'Mandalina ve yasemin, yoğun vanilya ile aydınlık ama sıcak bir beyaz çiçek imzasına dönüşür.',4.5,'7–9 saat','Güçlü'],
-  ['YSL Libre','Aromatic Floral',['lavanta','portakal çiçeği','vanilya','mandalina','yasemin','misk','sedir'],'Lavanta ve portakal çiçeği, vanilyanın sıcaklığıyla güçlü ve özgür bir floral yaratır.',4.7,'8–10 saat','Güçlü'],
-  ['Nomade','Woody Floral',['erik','frezya','meşe yosunu'],'Erik ve frezya, kuru meşe yosunuyla birleşerek maceracı ve sofistike bir hava verir.',4.5,'7–9 saat','Orta']
-].map((x,i)=>make(x[0],'Kadın',x[1],x[2],x[3],x[4],x[5],x[6],i+30))
+  ['YSL Libre','Aromatic Floral',['lavanta','portakal çiçeği','vanilya','mandalina','yasemin','misk','sedir'],'Lavanta ve portakal çiçeği, vanilyanın sıcaklığıyla güçlü ve özgür bir floral yaratır.',4.7,'8–10 saat','Güçlü']
+].map(entry => make('Kadın', entry))
 
 const unisex = [
   ['Baccarat Rouge 540','Amber Woody',['safran','yasemin','amberwood','ambergris','sedir','reçine'],'Safran ve yaseminin havadar çiçekliliği, kristalimsi amberwood ile imza niteliğinde bir iz bırakır.',4.8,'10+ saat','Çok güçlü'],
@@ -165,9 +159,8 @@ const unisex = [
   ['Vanilla Powder','Musk Vanilla',['vanilya','misk','pudra','hindistan cevizi','odunsu notalar'],'Vanilya ve pudranın yumuşaklığı, temiz miskle ten üzerinde sakinleşir.',4.3,'6–8 saat','Orta'],
   ['Erba Pura','Fruity Musk',['narenciye','meyve','misk','portakal','limon','bergamot','amber','vanilya'],'Narenciye ve tropikal meyvelerin parlaklığı, miskin ipeksi tabanında uzun süre kalır.',4.4,'8–10 saat','Güçlü'],
   ['Naxos','Amber Fougere',['bal','tütün','lavanta','bergamot','limon','tarçın','tonka','vanilya'],'Balın sıcak tatlılığı ve tütün, lavantanın aromatik temizliğiyle dengelenir.',4.8,'9–11 saat','Güçlü'],
-  ['Ombre Nomade','Woody Oud',['oud','gül','ahududu','benzoin','tütsü','safran','amberwood'],'Oudun güçlü karanlığı, gül ve ahududunun meyveli dokusuyla parlatılır.',4.7,'10+ saat','Çok güçlü'],
-  ['Huram Blanc','Special Blend',['amber','odun','misk'],'Arven’e özel parfüm karışımı: amberin sıcaklığı, odunun kuru dokusu ve ten miskinin yumuşak izi.',4.9,'8–10 saat','Güçlü']
-].map((x,i)=>make(x[0],'Unisex',x[1],x[2],x[3],x[4],x[5],x[6],i+50))
+  ['Ombre Nomade','Woody Oud',['oud','gül','ahududu','benzoin','tütsü','safran','amberwood'],'Oudun güçlü karanlığı, gül ve ahududunun meyveli dokusuyla parlatılır.',4.7,'10+ saat','Çok güçlü']
+].map(entry => make('Unisex', entry))
 
 export const perfumes = [...men, ...women, ...unisex]
 export const categories = [

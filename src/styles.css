@@ -144,13 +144,15 @@ svg { flex-shrink: 0; }
 .card-body h3 { margin-block: 3px 6px; font: 400 29px/1.05 var(--latin-serif); letter-spacing: -.016em; overflow-wrap: anywhere; }
 .card-family { display: flex; flex-wrap: wrap; gap: 0 6px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .card-notes { flex: 1; margin-block: 5px 12px; color: var(--muted); font-size: 11px; line-height: 1.45; }
-.card-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; min-height: 53px; border-top: 1px solid var(--line); }
+.card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 53px; border-top: 1px solid var(--line); }
 .price-amounts { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.card-bottom .price-amounts { flex-wrap: nowrap; gap: 6px; }
 .price-usd { font-size: 19px; font-weight: 700; white-space: nowrap; }
 .price-separator { font-size: 11px; color: var(--muted); }
 .price-tl { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .price-pending { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
 .quick-view, .text-button, .back-to-top { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 0; color: var(--accent-dark); font-size: 12px; font-weight: 700; }
+.quick-view { white-space: nowrap; }
 .quick-view:hover, .text-button:hover, .back-to-top:hover { text-decoration: underline; text-underline-offset: 4px; }
 .empty-state { text-align: center; padding: 52px 15px; border: 1px dashed var(--line); }
 .empty-icon { display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto 15px; border-radius: 50%; background: var(--soft); color: var(--accent-dark); }
@@ -253,10 +255,11 @@ svg { flex-shrink: 0; }
   .card-family { font-size: 11px; }
   .card-notes { margin-bottom: 8px; }
   .card-body h3 { font-size: clamp(20px, 5.6vw, 28px); }
-  .card-bottom { padding-top: 4px; }
-  .quick-view { min-height: 40px; }
-  .price-usd { font-size: 17px; }
-  .price-tl { font-size: 10px; }
+  .card-bottom, .card-bottom .price-amounts { gap: 4px; }
+  .card-bottom .price-usd { font-size: 17px; }
+  .card-bottom .price-tl { font-size: 10px; }
+  .quick-view { gap: 4px; font-size: 11px; }
+  .quick-view svg { width: 12px; height: 12px; }
   .footer-inner p { flex-basis: 100%; order: 1; }
   .footer-copy { order: 2; }
   .modal-backdrop { padding: 10px; }
@@ -267,6 +270,16 @@ svg { flex-shrink: 0; }
   .modal-content { padding: 16px; }
   .modal-description { margin-block: 10px; font-size: 13px; }
   .detail-stats { margin-block: 10px; }
+}
+@media (360px <= width <= 410px) {
+  .quick-view svg { display: none; }
+}
+@media (360px <= width <= 375px) {
+  .card-bottom, .card-bottom .price-amounts { gap: 2px; }
+  .card-bottom .price-separator { display: none; }
+}
+@media (width < 360px) {
+  .perfume-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 370px) {
   .language-button { width: 33px; }

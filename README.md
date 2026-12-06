@@ -1,6 +1,6 @@
 # Arven — Parfüm inceleme uygulaması
 
-Arven; erkek, kadın ve unisex seçkilerini koku ailesi, notalar ve yayılım bilgisiyle keşfetmeye yarayan React + Vite uygulamasıdır. Türkçe, İngilizce ve Arapça için yuvarlak bayrak düğmeleri bulunur. Puan ve kalıcılık gösterilmez.
+Arven, erkek, kadın ve unisex parfüm koleksiyonunu koku ailesi, notalar ve yayılım bilgisiyle keşfetmeye yarayan bir React + Vite uygulamasıdır. Türkçe, İngilizce ve Arapça için yuvarlak bayrak düğmeleri bulunur. Puan ve kalıcılık gösterilmez.
 
 ## Çalıştırma
 

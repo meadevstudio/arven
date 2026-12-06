@@ -8,7 +8,7 @@ export const translations = {
     heroFirst: 'Teninde kalan', heroEmphasis: 'bir imza.', heroText: 'Sevdiğin koku notalarına göre Arven koleksiyonundan sana yakışan parfümü bul.', exploreCollection: 'Koleksiyonu keşfet',
     navCollection: 'Koleksiyon', collection: 'Parfüm koleksiyonu', collectionIntro: 'Tüm şişeler 60 ml.', backToTop: 'Yukarı dön', volume: 'Şişe hacmi', ml: 'ml',
     categories: { Tümü: 'Tüm parfümler', Erkek: 'Erkek', Kadın: 'Kadın', Unisex: 'Unisex' }, search: 'Parfüm veya nota ara', sort: 'Sırala', featured: 'Öne çıkanlar', nameSort: 'İsim (A–Z)', favoriteCollection: 'Favori parfümlerin', clear: 'Filtreleri temizle', noResults: 'Parfüm bulunamadı', noResultsText: 'Başka bir isim, nota veya kategori deneyebilirsin.', showAll: 'Tüm parfümleri göster',
-    footerText: 'Arven, parfümleri koku ailelerine ve notalarına göre keşfedebileceğin bir seçki.', view: 'İncele', addFavorite: 'Favorilere ekle', removeFavorite: 'Favorilerden çıkar', saved: 'Favorilerde', close: 'Kapat', sillage: 'YAYILIM', notes: 'KOKU NOTALARI', price: 'Fiyat',
+    footerText: 'Arven koleksiyonundaki parfümleri koku ailelerine ve notalarına göre keşfet.', view: 'İncele', addFavorite: 'Favorilere ekle', removeFavorite: 'Favorilerden çıkar', saved: 'Favorilerde', close: 'Kapat', sillage: 'YAYILIM', notes: 'KOKU NOTALARI', price: 'Fiyat',
     rateLoading: 'Kur yükleniyor', rateUnavailable: 'TL fiyatı için kur alınamadı', rateStale: 'Son alınan kur kullanılıyor', rateUpdated: 'Kur güncellemesi', hourly: 'Saatlik güncellenir', usdRate: '1 USD', tryCurrency: 'TL', estimatedPrice: 'Yaklaşık TL fiyatı'
   },
   en: {

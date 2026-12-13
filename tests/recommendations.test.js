@@ -15,8 +15,8 @@ const find = name => perfumes.find(perfume => perfume.name === name)
 const armani = find('Armani Stronger With You Intense')
 const hero = find('Burberry Hero')
 
-test('editorial profiles cover all 70 catalogue names with valid, unique vocabulary', () => {
-  assert.equal(perfumes.length, 70)
+test('editorial profiles cover all 72 catalogue names with valid, unique vocabulary', () => {
+  assert.equal(perfumes.length, 72)
   assert.deepEqual(Object.keys(perfumeProfiles).sort(), perfumes.map(perfume => perfume.name).sort())
   for (const perfume of perfumes) {
     const profile = perfumeProfiles[perfume.name]

@@ -21,7 +21,8 @@ export const perfumeProfiles = {
   'Bad Boy Gold Fantasy': profile(['autumn', 'winter'], ['evening'], ['special'], ['sweet', 'woody']),
   'Chanel Allure Homme Sport': profile(['spring', 'summer', 'autumn', 'winter'], ['day'], ['daily', 'office'], ['fresh', 'woody']),
   'Creed Aventus': profile(['spring', 'summer', 'autumn', 'winter'], ['day', 'evening'], ['office', 'special'], ['fruity', 'woody', 'fresh']),
-  'Creed Absolu Aventus': profile(['autumn', 'winter'], ['evening'], ['special'], ['woody', 'dark', 'fresh']),
+  'Creed Aventus Absolu': profile(['autumn', 'winter'], ['evening'], ['special'], ['woody', 'dark', 'fresh']),
+  'Althaïr': profile(['autumn', 'winter'], ['evening'], ['special'], ['sweet', 'woody']),
   'D&G The One For Men': profile(['autumn', 'winter'], ['evening'], ['special'], ['sweet', 'woody', 'dark']),
   'Dior Sauvage': profile(['spring', 'summer', 'autumn', 'winter'], ['day', 'evening'], ['daily', 'office', 'special'], ['fresh', 'woody']),
   'Gucci Guilty Elixir': profile(['spring', 'autumn', 'winter'], ['evening'], ['special'], ['sweet', 'floral', 'woody']),
@@ -38,6 +39,7 @@ export const perfumeProfiles = {
   'Versace Oud Noir': profile(['autumn', 'winter'], ['evening'], ['special'], ['dark', 'woody']),
 
   'Amyris Femme': profile(['spring', 'summer', 'autumn'], ['day'], ['daily', 'office'], ['floral', 'sweet', 'fresh'], 'limited'),
+  'My Way': profile(['spring', 'summer'], ['day', 'evening'], ['daily', 'office', 'special'], ['floral', 'fresh', 'sweet']),
   'Burberry Goddess': profile(['autumn', 'winter'], ['day', 'evening'], ['daily', 'special'], ['sweet', 'floral'], 'limited'),
   'Burberry Her': profile(['spring', 'summer', 'autumn'], ['day', 'evening'], ['daily', 'special'], ['fruity', 'sweet', 'floral']),
   'Chanel Chance': profile(['spring', 'summer', 'autumn'], ['day', 'evening'], ['office', 'special'], ['floral', 'fresh', 'woody']),

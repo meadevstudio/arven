@@ -18,10 +18,10 @@ test('no selection returns the complete catalogue in its original order', () => 
 })
 
 test('only the supplied 60 ml assortment is public, with updated USD prices and category counts', () => {
-  assert.equal(new Set(ids(perfumes)).size, 70)
-  assert.equal(perfumes.length, 70)
+  assert.equal(new Set(ids(perfumes)).size, 72)
+  assert.equal(perfumes.length, 72)
   assert.ok(perfumes.every(perfume => perfume.volumeMl === 60 && perfume.priceUsd > 0))
-  assert.deepEqual(categories.map(category => category.count), [70, 21, 18, 31])
+  assert.deepEqual(categories.map(category => category.count), [72, 22, 19, 31])
 
   const updatedPrices = {
     'Erkek-d-g-the-one-for-men': 17,
@@ -31,12 +31,17 @@ test('only the supplied 60 ml assortment is public, with updated USD prices and 
     'Unisex-vanilla-powder': 17,
     'Unisex-vanilla-sex': 17,
     'Kadın-l-interdit-rouge': 17,
-    'Kadın-vendetta-donna': 18
+    'Kadın-vendetta-donna': 18,
+    'Erkek-althair': 22,
+    'Kadın-my-way': 17
   }
   const byId = new Map(perfumes.map(perfume => [perfume.id, perfume]))
   for (const [id, price] of Object.entries(updatedPrices)) assert.equal(byId.get(id)?.priceUsd, price, id)
   for (const perfume of archivedPerfumes) assert.ok(!byId.has(perfume.id), perfume.id)
   assert.equal(byId.get('Kadın-chloe-nomade')?.name, 'Chloé Nomade')
+  assert.deepEqual(byId.get('Erkek-creed-aventus-absolu')?.aliases, ['Creed Absolu Aventus'])
+  assert.equal(byId.get('Erkek-althair')?.name, 'Althaïr')
+  assert.deepEqual(byId.get('Erkek-althair')?.aliases, ['Althair', 'Altheir'])
 })
 
 test('multiple genders and notes each use OR, while filter groups use AND', () => {

@@ -7,7 +7,7 @@ const offers = {
   'Bad Boy Gold Fantasy': ['Carolina Herrera', 17],
   'Chanel Allure Homme Sport': ['Chanel', 16],
   'Creed Aventus': ['Creed', 21],
-  'Creed Aventus Absolu': ['Creed', 25, 'Creed Absolu Aventus'],
+  'Creed Aventus Absolu': ['Creed', 25, 'Creed Aventus Absolu', 'Creed Absolu Aventus'],
   'D&G The One For Men': ['Dolce & Gabbana', 17],
   'Dior Sauvage': ['Dior', 17],
   'Gucci Guilty Elixir': ['Gucci', 18],
@@ -33,11 +33,11 @@ const offers = {
   'Gucci Flora Magnolia': ['Gucci', 18, 'Gucci Flora Gorgeous Magnolia'],
   'Guidance 46': ['Amouage', 28],
   'Hypnotic Poison': ['Dior', 17],
-  'L’Interdit Rouge': ['Givenchy', 17],
+  'L’Interdit Rouge': ['Givenchy', 17, undefined, 'Linderdit rogue'],
   'Narciso For Her': ['Narciso Rodriguez', 17],
   'Shiseido Zen': ['Shiseido', 17],
   'Valaya': ['Parfums de Marly', 30],
-  'Vendetta Donna': ['Valentino', 18],
+  'Vendetta Donna': ['Valentino', 18, undefined, 'Vandetta donna'],
   'Voce Viva Intense': ['Valentino', 17, 'Voce Viva Intensa'],
   'YSL Libre': ['Yves Saint Laurent', 17],
   'Baccarat Rouge 540': ['Maison Francis Kurkdjian', 26],
@@ -70,16 +70,18 @@ const offers = {
   'Vanilla Powder': ['Matière Première', 17],
   'Erba Pura': ['Xerjoff', 20],
   'Naxos': ['Xerjoff', 17],
-  'Ombre Nomade': ['Louis Vuitton', 17]
+  'Ombre Nomade': ['Louis Vuitton', 17],
+  'Althair': ['Parfums de Marly', 22, 'Althaïr', 'Altheir'],
+  'My Way': ['Giorgio Armani', 17]
 }
 
 const make = (gender, [key, family, notes, description, rating, longevity, sillage]) => {
-  const [brand, priceUsd, name = key] = offers[key]
+  const [brand, priceUsd, name = key, ...legacyAliases] = offers[key]
   const id = `${gender}-${key.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}`
 
   return {
     id, name, brand, gender, family, notes, description, rating, longevity, sillage,
-    priceUsd, volumeMl: 60, aliases: name === key ? [] : [key]
+    priceUsd, volumeMl: 60, aliases: [...(name === key ? [] : [key]), ...legacyAliases]
   }
 }
 
@@ -91,6 +93,7 @@ const men = [
   ['Chanel Allure Homme Sport','Citrus Woody',['narenciye','aldehit','tonka','neroli','sedir','vanilya','misk','biber'],'Canlı narenciyeyi temiz aldehitler ve yumuşak tonka taşır. Her mevsime uyum sağlayan sportif klasik.',4.7,'6–8 saat','Orta'],
   ['Creed Aventus','Fruity Woody',['ananas','bergamot','huş','misk','elma','paçuli','gül','ambergris'],'Sulu ananas ve bergamot, dumansı huş ağacıyla keskinleşir. Karizmatik ve kolay fark edilen bir meyveli odunsu.',4.8,'8–10 saat','Güçlü'],
   ['Creed Aventus Absolu','Woody Amber',['karabiber','bergamot','paçuli','amber','greyfurt','zencefil','tarçın','vetiver'],'Aventus DNA’sını daha koyu karabiber, paçuli ve amberle yoğunlaştırır; daha derin ve gece odaklı.',4.7,'9–11 saat','Güçlü'],
+  ['Althair','Amber Vanilla',['vanilya','tarçın','kakule','pralin','amber','misk','odunsu notalar'],'Vanilya ve tarçının sıcaklığı, kakule ve pralinle zenginleşerek yumuşak, amberli bir koku bırakır.',null,null,'Güçlü'],
   ["D&G The One For Men",'Amber Spicy',['greyfurt','zencefil','tütün','sedir','amber','portakal çiçeği','kakule'],'Greyfurtun parlak açılışı tütün ve zencefilin sıcaklığına dönüşür. Yakın mesafede etkili, zarif bir akşam kokusu.',4.5,'5–7 saat','Orta'],
   ['Dior Sauvage','Aromatic Fougere',['bergamot','ambroxan','biber','lavanta','vetiver','paçuli','sedir','sardunya'],'Keskin bergamot, mineral ambroxan ve biberle ferah, güçlü ve kolay tanınan bir iz bırakır.',4.6,'8–10 saat','Güçlü'],
   ['Gucci Guilty Elixir','Amber Fougere',['lavanta','iris','vanilya','portakal çiçeği','benzoin','paçuli'],'Lavanta ve pudramsı iris, kremsi vanilyayla yoğunlaşır. Modern, bakımlı ve amberli bir aura.',4.4,'8–10 saat','Güçlü'],
@@ -109,6 +112,7 @@ const men = [
 
 const women = [
   ['Amarys Femme','Floral Amber',['narenciye','çiçek','vanilya'],'Narenciyenin aydınlık açılışı, pudramsı çiçekler ve vanilyayla zarif bir tene dönüşür.',4.2,'5–7 saat','Orta'],
+  ['My Way','Floral',['bergamot','portakal çiçeği','tuberose','yasemin','vanilya','misk','sedir'],'Bergamotun parlak açılışı, portakal çiçeği ve sümbülteberin beyaz çiçek buketine bağlanır; vanilya ve misk yumuşak bir iz bırakır.',null,null,'Güçlü'],
   ['Burberry Goodness','Gourmand Floral',['lavanta','vanilya','kakao'],'Lavanta ve kakaonun kremsi gourmand etkisi, yumuşak vanilyayla sarılır.',4.4,'7–9 saat','Orta'],
   ['Burberry Her','Fruity Floral',['çilek','ahududu','yasemin','siyah frenk üzümü','misk','amber','vanilya'],'Kırmızı meyvelerin neşesi, yaseminin şeffaf çiçekliliğiyle modern ve canlıdır.',4.6,'7–9 saat','Güçlü'],
   ['Chanel Chance','Chypre Floral',['limon','yasemin','paçuli','misk','vetiver','amber','iris'],'Limonun canlılığı yasemin ve paçulinin zarif şipre yapısına oturur; zamansız ve dengeli.',4.7,'6–8 saat','Orta'],

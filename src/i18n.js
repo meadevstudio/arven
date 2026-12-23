@@ -54,6 +54,9 @@ const familyTranslations = {
 }
 
 const descriptions = {
+  'Prada Paradoxe Intense': ['Pear and neroli open brightly before jasmine and amber add depth. Vanilla and oakmoss leave a warm, soft trail.','يفتتح الكمثرى والنيرولي العطر بإشراقة، ثم يضيف الياسمين والعنبر عمقاً. وتترك الفانيليا وطحلب البلوط أثراً دافئاً وناعماً.'],
+  'Balmain Carbone': ['Green violet leaf and incense meet dry vetiver and warm tonka. A cool, polished and urban woody scent.','تلتقي أوراق البنفسج الخضراء والبخور بالفيتيفر الجاف والتونكا الدافئة، في عطر خشبي أنيق وعصري.'],
+  'Amouage Outlands': ['Bright bergamot and pepper lead into rose and incense. Oud, patchouli and amber create a deep, resinous trail.','يقود البرغموت المشرق والفلفل إلى الورد والبخور، فيما يصنع العود والباتشولي والعنبر أثراً عميقاً راتنجياً.'],
   'Armani Stronger With You Intense': ['Warm chestnut is wrapped in vanilla and amber. A sweet, inviting scent for cooler days.','تلتف الكستناء الدافئة بالفانيليا والعنبر، لتمنح عطراً حلواً وجذاباً يناسب الأجواء الباردة.'],
   'Burberry Hero': ['Cedar, fresh pine and resinous benzoin create a clean, contemporary woody character.','يجمع الأرز والصنوبر المنعش والبنزوين الراتنجي في طابع خشبي نظيف وعصري.'],
   'Byredo Vanille Antique': ['Dark vanilla and plum melt into velvety amber, creating a deep signature for the evening.','تذوب الفانيليا الداكنة والبرقوق في عنبر مخملي، لتشكّل بصمة عميقة للمساء.'],

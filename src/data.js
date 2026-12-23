@@ -9,6 +9,7 @@ const offers = {
   'Creed Aventus': ['Creed', 21],
   'Creed Aventus Absolu': ['Creed', 25, 'Creed Aventus Absolu', 'Creed Absolu Aventus'],
   'D&G The One For Men': ['Dolce & Gabbana', 17],
+  'Balmain Carbone': ['Balmain', 40],
   'Dior Sauvage': ['Dior', 17],
   'Gucci Guilty Elixir': ['Gucci', 18],
   'Hugo Boss Absolu': ['Hugo Boss', 19, 'Boss Bottled Absolu'],
@@ -20,6 +21,7 @@ const offers = {
   'One Million Elixir': ['Paco Rabanne', 17, '1 Million Elixir'],
   'Invictus Aqua': ['Paco Rabanne', 17],
   'Reflection Man': ['Amouage', 17],
+  'Amouage Outlands': ['Amouage', 25],
   'Versace Dylan Blue': ['Versace', 17],
   'Versace Oud Noir': ['Versace', 17],
   'Amarys Femme': ['Maison Francis Kurkdjian', 17, 'Amyris Femme'],
@@ -62,6 +64,7 @@ const offers = {
   'Oud Maracuja': ['Maison Crivelli', 32, 'Oud Maracujá'],
   'Oud Save The King': ['Atkinsons', 18],
   'Part Of Lady': ['Frédéric Malle', 25, 'Portrait of a Lady'],
+  'Prada Paradoxe Intense': ['Prada', 17],
   'Kirke': ['Tiziana Terenzi', 21, 'Kirkè'],
   'Bitter Peach': ['Tom Ford', 18],
   'Black Orchid': ['Tom Ford', 17],
@@ -90,6 +93,7 @@ const men = [
   ['Burberry Hero','Woody Aromatic',['sedir','çam','benzoin'],'Üç farklı sedir ağacının ferah çam ve reçineli benzoinle buluştuğu temiz, modern bir odunsu.',4.5,'6–8 saat','Orta'],
   ['Byredo Vanille Antique','Amber Vanilla',['koyu vanilya','erik','amber','misk','odunsu notalar'],'Kuru erik ve isli vanilya, kadifemsi amberin içinde ağır ağır erir. Geceye yakışan koyu bir imza.',4.6,'8–10 saat','Orta'],
   ['Bad Boy Gold Fantasy','Amber Spicy',['kakao','amber','sedir'],'Kakao ve amberin tatlı tarafı, kuru sedirle dengelenir. Akşam kullanımı için sıcak ve kendinden emin.',4.4,'7–9 saat','Güçlü'],
+  ['Balmain Carbone','Woody Aromatic',['menekşe yaprağı','tütsü','vetiver','tonka','meşe yosunu'],'Yeşil menekşe yaprağı ve tütsü, vetiverin kuru odunsuluğu ve tonkanın sıcaklığıyla birleşir. Serin, rafine ve şehirli.',4.3,'6–8 saat','Orta'],
   ['Chanel Allure Homme Sport','Citrus Woody',['narenciye','aldehit','tonka','neroli','sedir','vanilya','misk','biber'],'Canlı narenciyeyi temiz aldehitler ve yumuşak tonka taşır. Her mevsime uyum sağlayan sportif klasik.',4.7,'6–8 saat','Orta'],
   ['Creed Aventus','Fruity Woody',['ananas','bergamot','huş','misk','elma','paçuli','gül','ambergris'],'Sulu ananas ve bergamot, dumansı huş ağacıyla keskinleşir. Karizmatik ve kolay fark edilen bir meyveli odunsu.',4.8,'8–10 saat','Güçlü'],
   ['Creed Aventus Absolu','Woody Amber',['karabiber','bergamot','paçuli','amber','greyfurt','zencefil','tarçın','vetiver'],'Aventus DNA’sını daha koyu karabiber, paçuli ve amberle yoğunlaştırır; daha derin ve gece odaklı.',4.7,'9–11 saat','Güçlü'],
@@ -112,6 +116,7 @@ const men = [
 
 const women = [
   ['Amarys Femme','Floral Amber',['narenciye','çiçek','vanilya'],'Narenciyenin aydınlık açılışı, pudramsı çiçekler ve vanilyayla zarif bir tene dönüşür.',4.2,'5–7 saat','Orta'],
+  ['Prada Paradoxe Intense','Floral Amber',['armut','neroli','yasemin','amber','vanilya','meşe yosunu'],'Armut ve nerolinin parlak açılışı, yasemin ve amberin daha yoğun tarafına geçer. Vanilya ve meşe yosunu sıcak, yumuşak bir iz bırakır.',4.6,'8–10 saat','Güçlü'],
   ['My Way','Floral',['bergamot','portakal çiçeği','tuberose','yasemin','vanilya','misk','sedir'],'Bergamotun parlak açılışı, portakal çiçeği ve sümbülteberin beyaz çiçek buketine bağlanır; vanilya ve misk yumuşak bir iz bırakır.',null,null,'Güçlü'],
   ['Burberry Goodness','Gourmand Floral',['lavanta','vanilya','kakao'],'Lavanta ve kakaonun kremsi gourmand etkisi, yumuşak vanilyayla sarılır.',4.4,'7–9 saat','Orta'],
   ['Burberry Her','Fruity Floral',['çilek','ahududu','yasemin','siyah frenk üzümü','misk','amber','vanilya'],'Kırmızı meyvelerin neşesi, yaseminin şeffaf çiçekliliğiyle modern ve canlıdır.',4.6,'7–9 saat','Güçlü'],
@@ -133,6 +138,7 @@ const women = [
 ].map(entry => make('Kadın', entry))
 
 const unisex = [
+  ['Amouage Outlands','Woody Amber',['bergamot','karabiber','gül','tütsü','oud','paçuli','amber'],'Bergamot ve karabiberin canlı açılışı, gül ve tütsünün koyu dokusuna bağlanır. Oud, paçuli ve amber derin, reçineli bir iz bırakır.',4.6,'9–11 saat','Güçlü'],
   ['Baccarat Rouge 540','Amber Woody',['safran','yasemin','amberwood','ambergris','sedir','reçine'],'Safran ve yaseminin havadar çiçekliliği, kristalimsi amberwood ile imza niteliğinde bir iz bırakır.',4.8,'10+ saat','Çok güçlü'],
   ['Black Afgano','Woody Amber',['cannabis','oud','reçine','yeşil notalar','tütün','tütsü','kahve'],'Koyu reçineler, oud ve aromatik yeşilliklerle dumanlı, yoğun ve gizemli.',4.4,'10+ saat','Çok güçlü'],
   ['Blue Talisman','Fruity Musk',['bergamot','armut','misk','zencefil','mandalina','portakal çiçeği','ambroxan','odunsu notalar'],'Bergamot ve armutun parlak meyveliliği, temiz miskle şeffaf bir ten kokusuna dönüşür.',4.5,'6–8 saat','Orta'],
